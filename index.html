@@ -29,6 +29,24 @@
 .hosting-card p,.hosting-card li,.ownership-note p{color:#ded8e7;font-size:13px;line-height:1.8}.hosting-card ul{padding-left:19px}.hosting-card li{margin-bottom:9px}.hosting-small{font-size:12px!important;color:#c9c1d4!important}
 .ownership-note{background:#403649;border-left:3px solid #a78bfa;border-radius:6px;padding:20px 23px}.ownership-note strong{color:#f8f7ff}.ownership-note p:last-child{margin-bottom:0}
 @media(max-width:800px){.hosting-grid{grid-template-columns:1fr}.hosting-guide{padding:20px}.hosting-card{padding:20px}}
+
+/* Mobile navigation: compact logo + accessible hamburger menu */
+.menu-toggle{display:none;appearance:none;border:1px solid #6b5b82;background:#302b38;color:var(--ice);border-radius:8px;width:46px;height:44px;align-items:center;justify-content:center;flex-direction:column;gap:5px;cursor:pointer;padding:9px;flex-shrink:0}
+.menu-toggle span{display:block;width:23px;height:2px;background:var(--lavender);border-radius:2px;transition:transform .2s,opacity .2s}
+.menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.menu-toggle:focus-visible{outline:3px solid var(--lavender);outline-offset:3px}
+@media(max-width:800px){
+ .top .nav{position:relative;display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;padding:14px 0;gap:12px}
+ .top .brand{display:flex;align-items:center;min-width:0}
+ .top .brand img{display:block;width:min(195px,57vw);height:auto}
+ .menu-toggle{display:flex}
+ .top .links{display:none;position:absolute;top:calc(100% - 1px);left:0;right:0;z-index:1000;background:#302b38;border:1px solid #574a68;border-radius:0 0 12px 12px;box-shadow:0 16px 25px #0005;padding:12px;flex-direction:column;gap:0}
+ .top .links.is-open{display:flex}
+ .top .links a{display:block;padding:13px 15px;font-size:14px;border-radius:6px}
+ .top .links a:hover,.top .links a:focus-visible{background:#40364f;color:var(--ice)}
+}
 </style>
 <style>.social-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.social-actions .btn{min-width:145px;text-align:center}.footer-social{display:flex;gap:16px}.footer-social a:hover{color:var(--lavender)}.contact-actions .btn{margin-left:0}@media(max-width:420px){.social-actions{display:grid}.social-actions .btn{width:100%}}</style>
 <style>
@@ -48,7 +66,7 @@
 </style>
 <style>.bundle-panel{margin-top:28px;background:white;border:1px solid #ded8ea;border-left:5px solid #A78BFA;border-radius:12px;padding:34px;display:grid;grid-template-columns:1fr auto;gap:26px;align-items:center}.bundle-panel h3{font-family:"Playfair Display",Georgia,serif;font-size:35px;margin:8px 0 12px}.bundle-panel p{color:#565361}.bundle-panel .smallprint{font-size:12px;line-height:1.7;color:#625f6b}.bundle-kicker{font-size:11px;font-weight:700;letter-spacing:2px;color:#7552c3}.bundle-benefits{padding-left:20px;color:#44404e}.bundle-benefits li{margin:8px 0}.bundle-panel .btn{white-space:nowrap}.client-terms{background:#292630;border-top:1px solid #4b4358}.terms-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}.terms-grid article{border:1px solid #50485d;background:#302d38;border-radius:10px;padding:23px}.terms-grid h3{margin:0 0 10px;font-size:17px}.terms-grid p,.terms-disclaimer{font-size:13px;line-height:1.75;color:#d2ced9}.terms-disclaimer{margin-top:22px}.footer a:hover{color:#A78BFA}@media(max-width:800px){.bundle-panel,.terms-grid{grid-template-columns:1fr}.bundle-panel .btn{white-space:normal;text-align:center}}</style></head>
 <body>
-<header class="top"><div class="wrap nav"><a class="brand" href="#home"><img alt="Raynor Marketing Co." height="59" src="raynor-logo.png" width="195"/></a><nav aria-label="Main navigation" class="links"><a href="#about">About</a><a href="#services">Services</a><a href="#pricing">Social Pricing</a><a href="#websites">Websites</a><a href="#contact">Contact</a></nav></div></header>
+<header class="top"><div class="wrap nav"><a class="brand" href="#home"><img alt="Raynor Marketing Co." height="59" src="raynor-logo.png" width="195"/></a><button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button><nav id="main-nav" aria-label="Main navigation" class="links"><a href="#about">About</a><a href="#services">Services</a><a href="#pricing">Social Pricing</a><a href="#websites">Websites</a><a href="#contact">Contact</a></nav></div></header>
 <main>
 <section class="hero" id="home"><div class="wrap"><div class="eyebrow">Social Media Management for Small Businesses</div><h1>Elevating Your <span class="accent">Digital Presence.</span></h1><p>Professional social media content, product visuals, and website design for small businesses. Choose individual posts, monthly management, or a standalone website—whatever fits your goals.</p><a class="btn" href="#pricing">Explore Our Packages</a><a class="btn secondary" href="#contact">Let's Connect</a></div></section>
 <section class="section light" id="about"><div class="wrap"><div class="eyebrow">Who We Are</div><h2>Your business. Our creative focus.</h2><p class="lead">Raynor Marketing Co. helps small businesses build a polished, consistent presence on Facebook and Instagram. From content planning and branded graphics to professional-background product visuals, captions, and scheduling, we handle the details so you can focus on running your business.</p><p class="lead">We believe effective marketing starts with understanding what makes each business unique—then creating content that reflects it.</p></div></section>
@@ -111,6 +129,20 @@
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)toggle(false)});
  panel.querySelectorAll('[data-faq]').forEach(btn=>btn.addEventListener('click',()=>{questions.hidden=true;intro.hidden=true;conversation.hidden=false;conversation.replaceChildren();bubble(btn.textContent.trim(),'user');bubble(answers[btn.dataset.faq],'bot',true);askAnother();panel.querySelector('.ray-chat-body').scrollTop=0;}));
  panel.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))toggle(false)});
+})();
+</script>
+
+<script>
+(function(){
+ const toggle=document.querySelector('.menu-toggle');
+ const menu=document.getElementById('main-nav');
+ if(!toggle||!menu)return;
+ function setOpen(open){toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');menu.classList.toggle('is-open',open)}
+ toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));
+ menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>setOpen(false)));
+ document.addEventListener('keydown',event=>{if(event.key==='Escape')setOpen(false)});
+ document.addEventListener('click',event=>{if(!toggle.contains(event.target)&&!menu.contains(event.target))setOpen(false)});
+ window.addEventListener('resize',()=>{if(window.innerWidth>800)setOpen(false)});
 })();
 </script>
 </body></html>
